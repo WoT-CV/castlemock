@@ -1,90 +1,39 @@
-<p align="center"><img src="https://raw.githubusercontent.com/castlemock/castlemock/master/web/web-frontend/src/images/logo.png"></div></p>
+<p align="center"><img src="web/web-frontend/src/images/logo.png" alt="Castle Mock"></p>
 
-<h1 align="center"> Castle Mock: <br/>Mock RESTful APIs and SOAP web services</h1>
+# Castle Mock
 
 > [!CAUTION]
-> Castle Mock is no longer maintained and will not receive future updates.  
-> The [GitHub repository](https://github.com/castlemock/castlemock) remains available for reference, but we recommend
-> exploring alternatives for active use. The [Docker Hub repository](https://hub.docker.com/r/castlemock/castlemock) will
-> also be deprecated and eventually deleted.
-> Please see **[DEPRECATION](https://github.com/castlemock/castlemock/blob/master/DEPRECATION.md)** for more
-> information.
-
-<p align="center">
-    <a href="LICENSE"><img src="https://img.shields.io/badge/license-Apache%202-blue.svg"></a>
-    <img src="https://img.shields.io/badge/status-unmaintained-red">
-</p>
-
-**Castle Mock** is a web application that provides the functionality to mock out RESTful APIs and SOAP web services.
-This functionality allows client-side developers to completely mimic a server side behaviour and shape the responses
-themselves.
-
-Table Of Content
-----
-
-- [About](#about)
-- [What to Use Castle Mock for and When to Use It](#what-to-use-castle-mock-for-and-when-to-use-it)
-- [Installation](#installation)
-- [Documentation](#documentation)
-- [License](#license)
+> The upstream Castle Mock project was archived in July 2025. Its maintainers ended releases, including security fixes.
+> See the [upstream deprecation notice](https://github.com/castlemock/castlemock/blob/master/DEPRECATION.md).
 
 ## About
 
-**Castle Mock** can create mocked services based on WSDL, WADL, Swagger and RAML definition files. The web-services
-defined within the files will be mocked automatically by **Castle Mock**. Once the mocks for the web-services are
-created, they can be configured to mock the service or forward the request to the original endpoint. The response from
-the forwarded requests can be recorded automatically and used to create new mocked responses.
+Castle Mock simulates REST APIs and SOAP web services for integration and system tests. Create mocks in the web UI or
+import WSDL, WADL, Swagger and RAML definitions. Mocked resources can return static, random or sequential responses.
+Forwarded responses can be recorded and reused as mocks. Run this fork on loopback or an isolated test network.
 
-**Castle Mock** is completely free and open source (Apache License). It is built with Java and the application itself is
-deployed to an Apache Tomcat server.
+## Build and run locally
 
-## What to Use Castle Mock for and When to Use It
+Build with JDK 25 and Maven. The frontend module installs its pinned Node.js and Yarn versions through Maven.
+The `deploy` module packages an executable Spring Boot JAR with embedded Tomcat.
 
-Use **Castle Mock** to mock out RESTful APIs and SOAP web services for testing purposes for when either performing
-system or integration tests. It is recommended to only use **Castle Mock** on an internal network and never be used
-publically. **Castle Mock** is **NOT** developed or meant for anything else other than for testing purposes.
+```bash
+mvn clean package
+java -jar deploy/target/castlemock.jar --server.address=127.0.0.1
+```
 
-## Installation
+Open `http://localhost:8999/` after startup. The fork uses port `8999` and the root context path, as defined in
+[`application.properties`](deploy/src/main/resources/application.properties).
 
-Upon successful installation and deployment, **Castle Mock** can be accessed from the web browser:
-
-    http://localhost:8080/castlemock
-
-This will prompt you the login screen. When logging for the first time use the following credentials:
-
-    Username: admin 
-    Password: admin 
-
-It is recommended that the administrator profile gets updated with a more secure password. This is accomplish by going
-to the user page and choosing to update the profile.
-
-Upon successful login, you will be able to create both SOAP and REST projects. SOAP and REST resources can either be
-created manually or created by importing resource descriptions, such as WSDL and WADL. All created resources can be
-mocked multiple times. Each resource can also be configured to have different response strategies, such as random and
-sequence
+On a fresh local instance, sign in with `admin` as both username and initial password, then change the password in the
+user profile. The file repository persists users, configuration and projects in `${user.home}/.castlemock` by default.
 
 ## Documentation
 
-Documentation can be found under our [GitHub Wiki](https://github.com/castlemock/castlemock/wiki).
+The [upstream wiki](https://github.com/castlemock/castlemock/wiki) explains SOAP and REST project workflows.
+The local build and launch steps above apply to this fork.
 
 ## License
 
-**Castle Mock** is **licensed** under the *
-*[Apache License](https://github.com/castlemock/castlemock/blob/master/LICENSE)**. The terms of the license are as
-follows:
-
-    Apache License
-
-    Copyright 2015 Karl Dahlgren and a number of other contributors.
-
-    Licensed under the Apache License, Version 2.0 (the "License");
-    you may not use this file except in compliance with the License.
-    You may obtain a copy of the License at
-
-       http://www.apache.org/licenses/LICENSE-2.0
-
-    Unless required by applicable law or agreed to in writing, software
-    distributed under the License is distributed on an "AS IS" BASIS,
-    WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-    See the License for the specific language governing permissions and
-    limitations under the License.
+Castle Mock is distributed under the [Apache License 2.0](LICENSE). See the [third-party notices](LICENSE-3RD-PARTY)
+for bundled components.
